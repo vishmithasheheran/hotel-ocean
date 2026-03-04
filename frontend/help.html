@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - Ocean View Resort</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <h1>Ocean View Dashboard</h1>
+        <div class="nav-links">
+            <a href="dashboard.html">Home</a>
+            <a href="add_reservation.html">Add Reservation</a>
+            <a href="view_reservation.html">View Reservation</a>
+            <a href="bill.html">Billing</a>
+            <a href="help.html">Help</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>System Help & Instructions</h2>
+            <p style="margin-top: 10px; color: #555;">Welcome to the Ocean View Resort Room Reservation System. Below
+                are instructions on how to use the different features of this application.</p>
+
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--primary-color);">1. Adding a New Reservation</h3>
+                <ul style="margin-left: 20px; line-height: 1.6;">
+                    <li>Navigate to the <strong>Add Reservation</strong> page.</li>
+                    <li>Enter a unique alphanumeric Reservation Number (e.g., RES1001).</li>
+                    <li>Fill in all guest details accurately. Ensure the contact number is valid.</li>
+                    <li>Select the Room Type. The rate per night is displayed next to the type.</li>
+                    <li>Select the Check-in and Check-out dates. Ensure Check-out is after Check-in.</li>
+                    <li>Click <strong>Save Reservation</strong>.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3 style="color: var(--primary-color);">2. Viewing a Reservation</h3>
+                <ul style="margin-left: 20px; line-height: 1.6;">
+                    <li>Navigate to the <strong>View Reservation</strong> page.</li>
+                    <li>Enter the Reservation Number in the search box and click Search.</li>
+                    <li>If the reservation exists, the details will be displayed on screen.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3 style="color: var(--primary-color);">3. Calculating & Printing a Bill</h3>
+                <ul style="margin-left: 20px; line-height: 1.6;">
+                    <li>Navigate to the <strong>Billing</strong> page.</li>
+                    <li>Enter the Reservation Number and click Generate Bill.</li>
+                    <li>The system will calculate the total cost based on the number of nights and room rate.</li>
+                    <li>Click the <strong>Print Invoice</strong> button to open the browser print dialog. The interface
+                        elements will be hidden, and only the clean invoice will print.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3 style="color: var(--primary-color);">Troubleshooting</h3>
+                <p style="margin-top: 5px;">If you encounter errors creating a reservation, ensure that the Reservation
+                    Number is unique and hasn't been used before, and that the dates are logical.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
