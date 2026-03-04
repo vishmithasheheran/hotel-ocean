@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Ocean View Resort</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Ocean View Resort</h2>
+            <p style="margin-bottom: 20px; color: #666;">Online Room Reservation System</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <div id="loginMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // If already logged in, redirect
+        if (localStorage.getItem('user')) {
+            window.location.href = 'dashboard.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('loginMessage');
+
+            fetch('../backend/api/login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username: username, password: password })
+            })
+                .then(response => response.json().then(data => ({ status: response.status, body: data })))
+                .then(res => {
+                    if (res.status === 200) {
+                        messageDiv.className = 'message success';
+                        messageDiv.innerHTML = res.body.message;
+                        localStorage.setItem('user', JSON.stringify(res.body.user));
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1000);
+                    } else {
+                        messageDiv.className = 'message error';
+                        messageDiv.innerHTML = res.body.message || "Login failed.";
+                    }
+                })
+                .catch(err => {
+                    messageDiv.className = 'message error';
+                    messageDiv.innerHTML = "Connection Error! Ensure you are running this via http://localhost and XAMPP/WAMP is started. (" + err.message + ")";
+                });
+        });
+    </script>
+</body>
+
+</html>
